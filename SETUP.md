@@ -22,13 +22,6 @@
 
 Vercel redeploys by itself. Open your site and tap **Continue with Google**.
 
-## 5. Your existing tasks come across automatically
-`seed-data.js` holds a copy of your lists, tasks and history from the claude.ai version (version 2, taken 2026-12-21: 9 lists, 38 tasks, 51 history entries).
-
-- **New account:** the first sign-in copies everything in.
-- **Account that already has an older copy:** the first sign-in after you upload this file makes your cloud data identical to the copy. It overwrites those lists, tasks and history and removes anything the copy doesn't have.
-- After that it does nothing again until a higher version number is uploaded.
-
-**Once you can see your tasks, delete `seed-data.js` from the repo.** It is a plain file on your website, so anyone who knows its address could open it.
-
-Your data is stored under your own account only (`users/<your id>/…`). The Firebase config values are not secrets; sign-in plus the rules protect your data.
+## 5. Your data
+Your tasks are stored under your own Firebase account (`users/<your id>/...`). Uploading new app files never changes them. `seed-data.js` is intentionally empty.
+Use **Export backup** in the footer now and then to keep a copy.

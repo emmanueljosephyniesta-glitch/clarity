@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18234a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<style>[hidden]{display:none!important}</style>
+<style>[hidden]{display:none!important}body{margin:0}</style>
 <style>
 /* Focus palette: calm cool-neutral base so content leads; ONE blue accent reserved for actions, selection and progress;
    red/amber only for real problems (overdue, high priority); purple only for the Faith box; list colors only as small identity dots.
@@ -705,6 +705,115 @@ body.on-insights .wrap { max-width: 1040px; }
 .i-card.coach { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
 details.data summary { cursor: pointer; display: flex; justify-content: space-between; font-weight: 600; font-family: var(--font-display); }
 details.data .tbl td { font-size: 13px; }
+/* ---------- phone layout: tasks first, thumb-reach bar at the bottom ---------- */
+.app-nav .nav-add, .qa-opts, #view-more, .la-more { display: none; }
+#page-planner:not([hidden]) { display: flex; flex-direction: column; gap: 14px; }
+.find-row { display: flex; gap: 8px; flex: 1 1 180px; }
+.find-row .field { flex: 1; min-width: 0; padding: 7px 12px; }
+.safe-top { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #0b1128; z-index: 15; }
+.wrap { padding-top: calc(28px + env(safe-area-inset-top, 0px)); }
+.snap.mini #summary { display: block; overflow: visible; }
+@media (max-width: 640px) {
+  .field { font-size: 16px; } /* below 16px iPhones zoom the page when a field is tapped */
+  .wrap { padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
+  #page-planner:not([hidden]) { gap: 10px; }
+  header { position: relative; }
+  .topbar { min-height: 44px; padding-right: 56px; }
+  .brand { gap: 10px; }
+  .brand-icon { width: 34px; height: 34px; filter: none; }
+  .brand-text h1 { font-size: 1.45rem; }
+  .tagline { display: none; }
+  header .sub#today { position: absolute; top: 0; right: 56px; height: 44px; display: flex; align-items: center; margin: 0; font-size: 13px; }
+  .voice-toggle { position: absolute; top: 0; right: 0; padding: 5px; }
+  .vt-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .vt-icon::after { animation: none; opacity: 0; }
+  /* bottom bar */
+  .app-nav { position: fixed; z-index: 12; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-radius: 0; border-width: 1px 0 0; box-shadow: none; padding: 6px max(12px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+  .app-nav button { flex-direction: column; gap: 2px; justify-content: center; min-height: 48px; font-size: 11px; padding: 4px 10px; }
+  .app-nav button[data-page] svg { width: 21px; height: 21px; }
+  .app-nav button[aria-current="page"] { background: none; color: var(--accent); }
+  .app-nav .nav-add { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: var(--accent); color: var(--accent-ink); margin: 0 14px; }
+  .app-nav .nav-add:active { transform: scale(.94); }
+  .toast, .cele-wrap { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .toast { width: max-content; }
+  /* quote: two quiet lines, tap to read all, swipe for the next one */
+  figure.quote.q-carousel, .voice-toggle:not([hidden]) ~ .quote-pane figure.quote { display: block; margin: 6px 0 0; }
+  .q-carousel .q-arrow, .q-carousel .q-actions { display: none; }
+  .q-carousel.full .q-actions { display: flex; margin: 6px 0 0 12px; }
+  .q-body { cursor: pointer; padding-left: 10px; }
+  figure.quote .q-body blockquote { min-height: 0; font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: wrap; }
+  .q-carousel:not(.full) .q-tr { display: none; }
+  .q-carousel.full .q-body blockquote { -webkit-line-clamp: unset; }
+  .q-body figcaption { margin-top: 1px; font-size: 12px; }
+  header > .scope { display: flex; margin-top: 10px; }
+  header > .scope button { flex: 1; padding: 9px 4px; font-size: 14px; }
+  /* stats: one short row */
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .stat, .stat.top { grid-column: auto; padding: 8px 9px; }
+  .stat .lg, .stat .go, .stat.st-count, .stat.top .top-next { display: none; }
+  .stat .k { font-size: 10.5px; letter-spacing: .03em; }
+  .stat .v { font-size: 1.05rem; white-space: nowrap; }
+  .stat .bar { height: 4px; margin-top: 5px; }
+  /* snapshot opens from the Progress tile */
+  .snap.folded { display: none; }
+  .stat#s-prog .go { display: inline; font-size: 11px; transition: transform .2s; }
+  .stat#s-prog[aria-expanded="true"] .go { transform: rotate(180deg); }
+  .snap-head { flex-wrap: nowrap; }
+  #snap-mini-btn { min-height: 36px; background: transparent; color: var(--accent); border-color: transparent; font-weight: 600; }
+  /* filters, search, view */
+  .toolbar { gap: 8px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { min-height: 38px; padding: 5px 14px; font-size: 14px; flex: none; }
+  .find-row { flex: 1 1 100%; }
+  .find-row .field { padding: 8px 12px; }
+  #view-more { display: block; }
+  #view-more[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+  #view-opts { display: none; }
+  #view-opts.open { display: flex; }
+  #view-opts .view-switch button { padding: 7px 12px; }
+  #view-opts .btn { padding: 9px 11px; font-size: 14px; }
+  /* lists */
+  .list-head { padding: 10px 4px 10px 14px; gap: 9px; }
+  .list-head h2 { font-size: 1.05rem; }
+  .list-actions .btn { min-width: 40px; min-height: 40px; padding: 4px; }
+  .list-actions .la-x { display: none; }
+  .la-more { display: inline-block; }
+  .list.menu .list-head { flex-wrap: wrap; }
+  .list.menu .list-actions { flex-basis: 100%; justify-content: flex-end; }
+  .list.menu .list-actions .la-x { display: inline-block; }
+  .list-time { padding: 5px 14px; }
+  .list:not(.menu) .time-line .t-all, .tbl .time-line .t-all { display: none; }
+  .item { overflow: hidden; position: relative; }
+  .task { padding: 11px 14px; gap: 11px; position: relative; background: var(--surface); touch-action: pan-y; }
+  .task.rested { background: color-mix(in srgb, var(--ok-soft) 70%, var(--surface)); }
+  .task .check { width: 24px; height: 24px; position: relative; }
+  .task .check::before { content: ""; position: absolute; inset: -12px; }
+  .task .check:checked::after { grid-area: 1 / 1; }
+  .task .kind { order: 3; width: 28px; min-height: 28px; margin: 0; }
+  .task .kind .k-lbl { display: none; }
+  .task .kind.once, .task .task-actions, .task .pline.zero { display: none; }
+  .task .body .notes, .task .body .notes:not(:last-of-type) { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .swipe-bg { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 18px; font-size: 13px; font-weight: 600; visibility: hidden; }
+  .swipe-bg.r { visibility: visible; background: var(--ok); color: var(--surface); justify-content: flex-start; }
+  .swipe-bg.l { visibility: visible; background: var(--warn); color: var(--surface); justify-content: flex-end; }
+  .swipe-bg:not(.go) { filter: saturate(.55); }
+  /* table: only what fits; everything else is one tap away in the details box */
+  .tbl { min-width: 0; }
+  .tbl tr:not(.grp) > :nth-child(n+4) { display: none; }
+  .tbl .c-title { min-width: 0; max-width: none; width: 100%; box-shadow: none; }
+  .tbl .kind.once, .tbl-hint { display: none; }
+  .tbl .grp-meta { font-size: 12px; }
+  /* add-task sheet */
+  .quick { display: none; }
+  body.adding .quick { display: flex; position: fixed; z-index: 21; left: 0; right: 0; bottom: var(--kb, 0px); margin: 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--surface-2); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; gap: 10px; }
+  .quick input { flex: 1 1 100%; }
+  .quick select { flex: 1; min-width: 0; order: 2; }
+  .quick .btn.primary { order: 3; min-width: 96px; }
+  .qa-opts { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; }
+  .dt-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 641px) { .swipe-bg { display: none; } }
 </style>
 </head>
 <body>
@@ -731,6 +840,7 @@ details.data .tbl td { font-size: 13px; }
     </div>
     <nav class="app-nav" aria-label="Pages">
       <button type="button" data-page="planner" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>Planner</button>
+      <button type="button" class="nav-add" id="nav-add" aria-label="Add a task"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       <button type="button" data-page="insights" aria-current="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
     </nav>
     </div>
@@ -797,14 +907,14 @@ details.data .tbl td { font-size: 13px; }
   <div id="page-planner" class="page">
   <section class="stats" aria-label="Summary">
     <button class="stat stat-btn top" type="button" id="s-top-box" aria-haspopup="dialog">
-      <span class="k">Top priority · Faith <span class="go" aria-hidden="true">›</span></span>
+      <span class="k"><span><span class="lg">Top priority · </span>Faith</span> <span class="go" aria-hidden="true">›</span></span>
       <span class="top-row"><span class="v" id="s-top">–</span><span class="top-next" id="s-top-next"></span></span>
       <span class="bar"><i id="s-tbar" style="width:0%"></i></span>
     </button>
-    <div class="stat"><div class="k">Overall progress</div><div class="v" id="s-pct">–</div><div class="bar"><i id="s-pbar" style="width:0%"></i></div></div>
-    <div class="stat"><div class="k">Tasks done</div><div class="v" id="s-done">–</div><div class="bar"><i id="s-bar" style="width:0%"></i></div></div>
+    <button class="stat stat-btn" type="button" id="s-prog"><span class="k"><span><span class="lg">Overall </span>progress</span> <span class="go" aria-hidden="true">▾</span></span><span class="v" id="s-pct">–</span><span class="bar"><i id="s-pbar" style="width:0%"></i></span></button>
+    <div class="stat st-count"><div class="k">Tasks done</div><div class="v" id="s-done">–</div><div class="bar"><i id="s-bar" style="width:0%"></i></div></div>
     <button class="stat stat-btn" type="button" id="s-over-box" aria-haspopup="dialog"><span class="k">Overdue <span class="go" aria-hidden="true">›</span></span><span class="v" id="s-over">–</span></button>
-    <button class="stat stat-btn" type="button" id="s-high-box" aria-haspopup="dialog"><span class="k">High priority <span class="go" aria-hidden="true">›</span></span><span class="v" id="s-high">–</span></button>
+    <button class="stat stat-btn" type="button" id="s-high-box" aria-haspopup="dialog"><span class="k"><span>High<span class="lg"> priority</span></span> <span class="go" aria-hidden="true">›</span></span><span class="v" id="s-high">–</span></button>
   </section>
 
   <section class="snap" aria-labelledby="snap-title">
@@ -838,18 +948,30 @@ details.data .tbl td { font-size: 13px; }
   <form class="quick" id="quick" autocomplete="off">
     <input class="field" id="q-title" placeholder="Add a task, e.g. Pay Meralco bill" aria-label="New task">
     <select class="field" id="q-list" aria-label="List"></select>
+    <div class="qa-opts">
+      <button class="chip" type="button" data-due="today" aria-pressed="false">Today</button>
+      <button class="chip" type="button" data-due="tomorrow" aria-pressed="false">Tomorrow</button>
+      <button class="chip" type="button" id="qa-high" aria-pressed="false">High priority</button>
+      <button class="chip" type="button" id="qa-more">More options…</button>
+    </div>
     <button class="btn primary" type="submit">Add</button>
   </form>
 
 
   <div class="toolbar">
-    <div class="chips" role="group" aria-label="Show">
+    <div class="chips filters" role="group" aria-label="Show">
       <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="today" aria-pressed="false">Today</button>
+      <button class="chip" data-f="upcoming" aria-pressed="false">Upcoming</button>
       <button class="chip" data-f="todo" aria-pressed="false">To do</button>
       <button class="chip" data-f="overdue" aria-pressed="false">Overdue</button>
       <button class="chip" data-f="done" aria-pressed="false">Done</button>
     </div>
-    <div class="chips">
+    <div class="find-row">
+      <input class="field" type="search" id="find" placeholder="Search tasks" aria-label="Search tasks" enterkeyhint="search">
+      <button class="btn" type="button" id="view-more" aria-expanded="false" aria-controls="view-opts">View</button>
+    </div>
+    <div class="chips" id="view-opts">
       <div class="scope view-switch" style="margin-top:0" role="group" aria-label="Layout">
         <button type="button" data-view="cards" aria-pressed="true">Cards</button>
         <button type="button" data-view="table" aria-pressed="false">Table</button>
@@ -874,6 +996,8 @@ details.data .tbl td { font-size: 13px; }
   </footer>
 </div>
 
+<div class="safe-top" aria-hidden="true"></div>
+<div class="scrim" id="qa-scrim" hidden></div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <form id="edit" autocomplete="off">
@@ -914,6 +1038,7 @@ details.data .tbl td { font-size: 13px; }
 (() => {
   const $ = (s) => document.querySelector(s);
   const COLORS = 6;
+  const phone = matchMedia("(max-width: 640px)");
   const PESO = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
   const state = { lists: [], tasks: [], filter: "all", closed: new Set(), renaming: null, editing: null, selected: null, focusAdd: null, scope: "all", view: "cards", sort: { key: "list", dir: 1 } };
   try { const sc = localStorage.getItem("bills-chores-v1-scope"); if (["all", "work", "life", "christian"].includes(sc)) state.scope = sc; } catch {}
@@ -1035,7 +1160,7 @@ details.data .tbl td { font-size: 13px; }
       const L = [["l_bills", "Bills & payments", 0], ["l_learn", "Learning", 1], ["l_home", "Household", 2], ["l_cook", "Cooking", 3]]
         .map(([id, name, color], i) => ({ id, name, color, order: i }));
       const T = [
-        ["BDO credit card", "l_bills", "monthly"], ["Pag-IBIG housing loan", "l_bills", "monthly"], ["UnionBank credit card", "l_bills", "monthly"],
+        ["Credit card", "l_bills", "monthly"], ["Internet bill", "l_bills", "monthly"], ["Electric bill", "l_bills", "monthly"],
         ["Finish AI online certification", "l_learn", "none"], ["Clean the bathroom", "l_home", "weekly"], ["Cook bulalo", "l_cook", "none"],
       ].map(([title, list, repeat], i) => ({ id: "t_ex" + i, title, list, repeat, done: false, priority: "normal", due: "", amount: null, notes: "", created: i }));
       saved = { lists: L, tasks: T };
@@ -1106,7 +1231,10 @@ details.data .tbl td { font-size: 13px; }
       (prioRank[a.priority || "normal"] - prioRank[b.priority || "normal"]) ||
       ((a.created || 0) - (b.created || 0)));
   }
-  const passes = (t) => state.filter === "all" || (state.filter === "todo" && !t.done) || (state.filter === "done" && t.done) || (state.filter === "overdue" && isOverdue(t));
+  const passes = (t) => state.filter === "all" || (state.filter === "todo" && !t.done) || (state.filter === "done" && t.done) || (state.filter === "overdue" && isOverdue(t))
+    || (state.filter === "today" && (t.done ? t.doneAt === todayISO() : !!t.due && t.due <= todayISO()))
+    || (state.filter === "upcoming" && (t.done ? isRested(t) && nextDue(t) > todayISO() : !!t.due && t.due > todayISO()));
+  const matches = (t) => !state.find || `${t.title} ${t.notes || ""} ${listName(t.list)}`.toLowerCase().includes(state.find);
 
   function fillListSelect(sel, value) {
     sel.replaceChildren(...sortedLists().map((l) => h("option", { value: l.id }, l.name)));
@@ -1115,7 +1243,7 @@ details.data .tbl td { font-size: 13px; }
 
   function render() {
     if (typeof syncHideOnce === "function") syncHideOnce();
-    $("#today").textContent = new Date().toLocaleDateString("en-PH", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    $("#today").textContent = new Date().toLocaleDateString("en-PH", phone.matches ? { weekday: "short", month: "short", day: "numeric" } : { weekday: "long", month: "long", day: "numeric", year: "numeric" });
     // Faith tasks live in their own "Top priority" tile and stay out of the other four
     const base = statTasks();
     const total = base.length, done = base.filter((t) => t.done).length;
@@ -1137,7 +1265,7 @@ details.data .tbl td { font-size: 13px; }
     $("#s-over-box").classList.toggle("alert", over > 0);
     $("#s-high").textContent = high;
     $("#s-high-box").classList.toggle("hi", high > 0);
-    fillListSelect($("#q-list"), $("#q-list").value);
+    fillListSelect($("#q-list"), $("#q-list").value || lastList());
     renderSnapshot();
     paintDetail();
     queueInsights();
@@ -1153,7 +1281,13 @@ details.data .tbl td { font-size: 13px; }
       return;
     }
     if (state.view === "table") main.replaceChildren(renderTable(lists));
-    else main.replaceChildren(...lists.map((l, i) => renderList(l, i, lists.length)));
+    else {
+      // while filtering or searching, show only the lists that have a match
+      const narrowed = state.filter !== "all" || state.find;
+      const shownLists = narrowed ? lists.filter((l) => ST().some((t) => t.list === l.id && passes(t) && matches(t) && !doneHidden(t))) : lists;
+      main.replaceChildren(...(shownLists.length ? shownLists.map((l) => renderList(l, lists.indexOf(l), lists.length))
+        : [h("div", { className: "list" }, h("p", { className: "empty" }, state.find ? "No tasks match your search." : { today: "Nothing due today. Enjoy the space, or pull something forward.", upcoming: "No upcoming dates yet.", overdue: "Nothing overdue. You're on top of things." }[state.filter] || "Nothing here for this filter."))]));
+    }
     main.style.display = "flex"; main.style.flexDirection = "column"; main.style.gap = "14px";
     if (state.focusAdd) { const el = document.getElementById("add-step-" + state.focusAdd); if (el && document.activeElement !== el) el.focus(); }
   }
@@ -1161,7 +1295,7 @@ details.data .tbl td { font-size: 13px; }
   function renderList(l, idx, n) {
     const all = ST().filter((t) => t.list === l.id);
     const every = state.tasks.filter((t) => t.list === l.id);
-    const shown = sortTasks(all.filter((t) => passes(t) && !doneHidden(t)));
+    const shown = sortTasks(all.filter((t) => passes(t) && matches(t) && !doneHidden(t)));
     const done = all.filter((t) => t.done).length;
     const listPct = all.length ? Math.round(all.reduce((s, t) => s + pct(t), 0) / all.length) : 0;
     const color = `var(--c${(l.color ?? 0) % COLORS})`;
@@ -1177,7 +1311,7 @@ details.data .tbl td { font-size: 13px; }
           h("div", { className: "bar" }, h("i", { style: `width:${listPct}%` })));
 
     let delArmed = false;
-    const delBtn = h("button", { className: "btn ghost", type: "button", title: "Delete list", "aria-label": "Delete list " + l.name, onclick: () => {
+    const delBtn = h("button", { className: "btn ghost la-x", type: "button", title: "Delete list", "aria-label": "Delete list " + l.name, onclick: () => {
       if (!every.length) return store.delList(l.id);
       if (!delArmed) { delArmed = true; delBtn.textContent = `Delete ${every.length} task${every.length > 1 ? "s" : ""} too?`; delBtn.style.color = "var(--danger)"; setTimeout(() => { delArmed = false; delBtn.textContent = "✕"; delBtn.style.color = ""; }, 3500); return; }
       every.forEach((t) => store.delTask(t.id)); store.delList(l.id);
@@ -1186,11 +1320,12 @@ details.data .tbl td { font-size: 13px; }
     const head = h("div", { className: "list-head" },
       h("span", { className: "dot" }), titleBox,
       h("div", { className: "list-actions" },
-        idx > 0 && h("button", { className: "btn ghost", type: "button", title: "Move up", "aria-label": "Move list up", onclick: () => moveList(l, -1) }, "↑"),
-        idx < n - 1 && h("button", { className: "btn ghost", type: "button", title: "Move down", "aria-label": "Move list down", onclick: () => moveList(l, 1) }, "↓"),
-        h("button", { className: "btn ghost", type: "button", title: "Rename", "aria-label": "Rename list", onclick: () => { state.renaming = l.id; render(); const el = document.getElementById("rename-" + l.id); el && (el.focus(), el.select()); } }, "✎"),
-        h("button", { className: "btn ghost", type: "button", title: "Change color", "aria-label": "Change list color", onclick: () => store.saveList({ ...l, color: ((l.color ?? 0) + 1) % COLORS }) }, "◐"),
+        idx > 0 && h("button", { className: "btn ghost la-x", type: "button", title: "Move up", "aria-label": "Move list up", onclick: () => moveList(l, -1) }, "↑"),
+        idx < n - 1 && h("button", { className: "btn ghost la-x", type: "button", title: "Move down", "aria-label": "Move list down", onclick: () => moveList(l, 1) }, "↓"),
+        h("button", { className: "btn ghost la-x", type: "button", title: "Rename", "aria-label": "Rename list", onclick: () => { state.renaming = l.id; render(); const el = document.getElementById("rename-" + l.id); el && (el.focus(), el.select()); } }, "✎"),
+        h("button", { className: "btn ghost la-x", type: "button", title: "Change color", "aria-label": "Change list color", onclick: () => store.saveList({ ...l, color: ((l.color ?? 0) + 1) % COLORS }) }, "◐"),
         delBtn,
+        h("button", { className: "btn ghost la-more", type: "button", "aria-label": "List options for " + l.name, "aria-expanded": String(state.listMenu === l.id), onclick: () => { state.listMenu = state.listMenu === l.id ? null : l.id; render(); } }, "⋯"),
         h("button", { className: "btn ghost", type: "button", "aria-expanded": String(!closed), "aria-label": closed ? "Expand" : "Collapse", onclick: () => { closed ? state.closed.delete(l.id) : state.closed.add(l.id); saveClosed(); render(); } }, h("span", { className: "collapse" }, "▾"))));
 
     const items = shown.length
@@ -1202,7 +1337,7 @@ details.data .tbl td { font-size: 13px; }
       done ? doneToggle(l, done) : null);
 
     const timeRow = all.length ? h("div", { className: "list-time" }, timeLine(all)) : null;
-    return h("section", { className: "list" + (closed ? " closed" : ""), style: `--lc:${color}` }, head, timeRow, items, foot);
+    return h("section", { className: "list" + (closed ? " closed" : "") + (state.listMenu === l.id ? " menu" : ""), style: `--lc:${color}` }, head, timeRow, items, foot);
   }
 
   function renderTask(t) {
@@ -1228,7 +1363,7 @@ details.data .tbl td { font-size: 13px; }
         t.notes ? h("div", { className: "notes" }, t.notes) : null,
         isRested(t) ? h("div", { className: "rest-line" }, restPill(t))
           : t.done && t.doneAt ? h("div", { className: "notes" }, "✓ Completed " + new Date(t.doneAt + "T00:00:00").toLocaleDateString("en-PH", { month: "short", day: "numeric" })) : null,
-        h("div", { className: "pline" },
+        h("div", { className: "pline" + (!steps.length && (p === 0 || p === 100) ? " zero" : "") },
           h("div", { className: "bar", role: "progressbar", "aria-valuenow": p, "aria-valuemin": 0, "aria-valuemax": 100, "aria-label": "Progress" }, h("i", { style: `width:${p}%` })),
           h("span", { className: "pct" }, p + "%"),
           h("span", { className: "open" }, (steps.length ? `${steps.filter((s) => s.col === "done").length}/${steps.length} steps · ` : "") + "Details ›"))),
@@ -1237,7 +1372,7 @@ details.data .tbl td { font-size: 13px; }
           "aria-label": `${t.title} is a ${areaLabel(areaOf(t))} task. Change to ${areaLabel(nextArea(areaOf(t)))}`,
           onclick: () => { const to = nextArea(areaOf(t)); store.saveTask({ ...t, area: to }); if (state.scope !== "all") toast(`Moved “${t.title}” to ${areaLabel(to)}.`); } }, areaLabel(areaOf(t))),
         h("button", { className: "btn ghost", type: "button", "aria-label": "Edit " + t.title, onclick: () => openEditor(t) }, "Edit")));
-    return h("li", { className: "item" + (sel ? " sel" : ""), id: "task-" + t.id }, row);
+    return h("li", { className: "item" + (sel ? " sel" : ""), id: "task-" + t.id }, swipeable(t, row), row);
   }
 
   // ---------- snapshot: chart, summary, advice ----------
@@ -1411,7 +1546,7 @@ details.data .tbl td { font-size: 13px; }
   function renderTable(lists) {
     const listOrder = Object.fromEntries(lists.map((l, i) => [l.id, i]));
     const visible = new Set(lists.map((l) => l.id));
-    const rows = ST().filter((t) => visible.has(t.list) && passes(t) && !doneHidden(t));
+    const rows = ST().filter((t) => visible.has(t.list) && passes(t) && matches(t) && !doneHidden(t));
     const { key, dir } = state.sort;
     rows.sort((a, b) => {
       const va = sortValue(a, key, listOrder), vb = sortValue(b, key, listOrder);
@@ -1537,8 +1672,8 @@ details.data .tbl td { font-size: 13px; }
     const ts = timeSummary(tasks);
     return h("div", { className: "time-line", title: "Focused time with no distractions. Your own minutes are used where set, otherwise an estimate. Per year counts each repeat (daily ×365, weekly ×52, monthly ×12). 1 day = 24 h." },
       h("span", { className: "ti-w", "aria-hidden": "true", innerHTML: '<svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>' }),
-      h("span", {}, h("b", {}, fmtDur(ts.left)), " left"), h("span", { className: "sep" }, "·"),
-      h("span", {}, fmtDur(ts.all), " total"), h("span", { className: "sep" }, "·"),
+      h("span", {}, h("b", {}, fmtDur(ts.left)), " left"), h("span", { className: "sep t-all" }, "·"),
+      h("span", { className: "t-all" }, fmtDur(ts.all), " total"), h("span", { className: "sep" }, "·"),
       h("span", {}, fmtDur(ts.year), " / year"));
   }
 
@@ -1685,13 +1820,86 @@ details.data .tbl td { font-size: 13px; }
   });
 
   // ---------- quick add, filters, new list ----------
+  const lastList = () => { try { return localStorage.getItem(LS + "-lastlist") || ""; } catch { return ""; } };
+  const dueChips = [...document.querySelectorAll(".qa-opts [data-due]")];
+  const pressed = (el) => el.getAttribute("aria-pressed") === "true";
+  function quickDraft() {
+    const c = dueChips.find(pressed);
+    return { title: $("#q-title").value.trim(), list: $("#q-list").value, due: !c ? "" : c.dataset.due === "today" ? todayISO() : addDays(todayISO(), 1), priority: pressed($("#qa-high")) ? "high" : "normal" };
+  }
+  function closeQuick() {
+    document.body.classList.remove("adding"); $("#qa-scrim").hidden = true;
+    $("#q-title").value = ""; [...dueChips, $("#qa-high")].forEach((c) => c.setAttribute("aria-pressed", "false"));
+  }
+  $("#nav-add").addEventListener("click", () => {
+    if (!state.lists.length) { toast("Make a list first: View, then “+ New list”."); return; }
+    if (onInsights()) { location.hash = "#planner"; }
+    document.body.classList.add("adding"); $("#qa-scrim").hidden = false;
+    $("#q-title").focus(); // inside the tap itself, so the iPhone keyboard opens
+  });
+  $("#qa-scrim").addEventListener("click", closeQuick);
+  $("#quick").addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("adding")) { closeQuick(); $("#nav-add").focus(); } });
+  dueChips.forEach((c) => c.addEventListener("click", () => { const on = !pressed(c); dueChips.forEach((x) => x.setAttribute("aria-pressed", String(x === c && on))); }));
+  $("#qa-high").addEventListener("click", (e) => e.currentTarget.setAttribute("aria-pressed", String(!pressed(e.currentTarget))));
+  $("#qa-more").addEventListener("click", () => { const d = quickDraft(); closeQuick(); openEditor(d); });
+  // keep the add sheet above the on-screen keyboard
+  if (window.visualViewport) {
+    const vv = window.visualViewport, fit = () => document.documentElement.style.setProperty("--kb", Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) + "px");
+    vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit);
+  }
+  $("#find").addEventListener("input", (e) => { state.find = e.target.value.trim().toLowerCase(); render(); });
+  $("#find").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
+  $("#view-more").addEventListener("click", (e) => { const on = $("#view-opts").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", String(on)); });
+  $("#q-body").addEventListener("click", () => { if (phone.matches) $("#q-fig").classList.toggle("full"); });
+
+  // ---------- swipe a task card: right = done, left = pick a new date ----------
+  function swipeable(t, row) {
+    const bg = h("div", { className: "swipe-bg", "aria-hidden": "true" });
+    let x0 = 0, y0 = 0, dx = 0, mode = "";
+    const reset = () => { row.style.transition = "transform .18s"; row.style.transform = ""; bg.className = "swipe-bg"; mode = ""; dx = 0; };
+    row.addEventListener("touchstart", (e) => {
+      const p = e.touches[0]; mode = "";
+      if (!phone.matches || e.touches.length > 1 || p.clientX < 24) { mode = "off"; return; } // the screen edge belongs to the back gesture
+      x0 = p.clientX; y0 = p.clientY; dx = 0; row.style.transition = "none";
+    }, { passive: true });
+    row.addEventListener("touchmove", (e) => {
+      if (mode === "off") return;
+      const p = e.touches[0], mx = p.clientX - x0, my = p.clientY - y0;
+      if (!mode) { if (Math.abs(mx) < 10 && Math.abs(my) < 10) return; mode = Math.abs(mx) > Math.abs(my) * 1.4 ? "x" : "off"; if (mode === "off") return; }
+      if (e.cancelable) e.preventDefault();
+      dx = t.done ? Math.max(0, mx) : mx; dx = Math.max(-150, Math.min(150, dx));
+      row.style.transform = `translateX(${dx}px)`;
+      bg.className = "swipe-bg " + (dx > 0 ? "r" : "l") + (Math.abs(dx) > 80 ? " go" : "");
+      bg.textContent = dx > 0 ? (t.done ? "Not done" : "Done") : "Reschedule";
+    }, { passive: false });
+    row.addEventListener("touchend", () => { const d = mode === "x" ? dx : 0; if (mode === "x") reset(); if (d > 80) toggleDone(t, !t.done); else if (d < -80) openReschedule(t); });
+    row.addEventListener("touchcancel", reset);
+    return bg;
+  }
+  function openReschedule(t) {
+    const today = todayISO(), dow = (new Date(today + "T00:00:00").getDay() + 6) % 7;
+    const opts = [["Today", today], ["Tomorrow", addDays(today, 1)]];
+    if (dow < 4) opts.push(["This Saturday", addDays(today, 5 - dow)]);
+    opts.push(["Next Monday", addDays(today, 7 - dow)]);
+    if (t.due) opts.push(["No date", ""]);
+    $("#pk-title").textContent = "Reschedule"; $("#pk-sub").textContent = t.title;
+    const item = (label, sub, fn) => h("li", {}, h("button", { type: "button", onclick: () => { closePicker(); fn(); } }, h("span", { className: "pk-main" }, h("span", { className: "pk-title" }, label)), h("span", { className: "pk-meta" }, sub)));
+    $("#pk-list").replaceChildren(...opts.map(([label, due]) => item(label, due ? fmtDate(due) : "", () => { store.saveTask({ ...t, due }); toast(due ? `Moved to ${fmtDate(due)}.` : "Date removed."); })),
+      item("Pick a date…", "", () => openEditor(t)));
+    pkReturn = null; $("#pk-scrim").hidden = false; $("#picker").hidden = false;
+    setTimeout(() => $("#pk-list button").focus(), 20);
+  }
   $("#quick").addEventListener("submit", (e) => {
     e.preventDefault();
     const title = $("#q-title").value.trim(); const list = $("#q-list").value;
     if (!title) return;
     if (!list) { toast("Make a list first with “+ New list”."); return; }
-    store.saveTask({ id: uid("t_"), title, list, done: false, doneAt: "", due: "", amount: null, priority: "normal", repeat: "none", notes: "", area: defaultArea(), created: Date.now() });
-    $("#q-title").value = "";
+    const d = quickDraft();
+    store.saveTask({ id: uid("t_"), title, list, done: false, doneAt: "", due: d.due, amount: null, priority: d.priority, repeat: "none", notes: "", area: defaultArea(), created: Date.now() });
+    try { localStorage.setItem(LS + "-lastlist", list); } catch {}
+    const sheet = document.body.classList.contains("adding");
+    closeQuick();
+    if (sheet) toast(`Added to ${listName(list)}.`);
   });
   document.querySelectorAll(".chip[data-f]").forEach((c) => c.addEventListener("click", () => {
     state.filter = c.dataset.f;
@@ -1995,7 +2203,7 @@ NOTE:
 """${text}"""
 
 Rules:
-- Consolidate: if the note is about something already in EXISTING TASKS (same bill, chore or goal, even worded differently, e.g. "Pag-ibig" = "Pag-IBIG housing loan"), put it in "update" with that task's id and ONLY the fields that change. Never add a duplicate. Merge repeated mentions in the note into one item.
+- Consolidate: if the note is about something already in EXISTING TASKS (same bill, chore or goal, even worded differently, e.g. "wifi payment" = "Internet bill"), put it in "update" with that task's id and ONLY the fields that change. Never add a duplicate. Merge repeated mentions in the note into one item.
 - "I paid / done / tapos na" means done: true.
 - New items go in "add". Put each in the best existing list id. If none fits, set "list" to "new:<Short List Name>" (reuse the same new name for related items).
 - Titles: short imperative English or the person's own wording, e.g. "Pay Meralco bill", "Buy beef shank".
@@ -2385,7 +2593,12 @@ Reply with only JSON in this shape:
   // ---------- compact snapshot ----------
   const setSnapMini = (on) => { document.querySelector(".snap").classList.toggle("mini", on); $("#snap-mini-btn").setAttribute("aria-pressed", String(on)); };
   setSnapMini(true); // always open compact
+  const setFold = (on) => { const b = $("#snap-mini-btn"); document.querySelector(".snap").classList.toggle("folded", on); b.textContent = on ? "Show" : "Hide"; b.removeAttribute("aria-pressed"); b.setAttribute("aria-expanded", String(!on)); $("#s-prog").setAttribute("aria-expanded", String(!on)); };
+  $("#s-prog").addEventListener("click", () => { if (phone.matches) setFold(!document.querySelector(".snap").classList.contains("folded")); else document.querySelector(".snap").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+  const fitSnap = () => { if (phone.matches) setFold(true); else { document.querySelector(".snap").classList.remove("folded"); const b = $("#snap-mini-btn"); b.textContent = "Compact summary"; b.removeAttribute("aria-expanded"); $("#s-prog").removeAttribute("aria-expanded"); setSnapMini(document.querySelector(".snap").classList.contains("mini")); } };
+  fitSnap(); phone.addEventListener("change", fitSnap);
   $("#snap-mini-btn").addEventListener("click", () => {
+    if (phone.matches) { setFold(!document.querySelector(".snap").classList.contains("folded")); return; }
     const on = !document.querySelector(".snap").classList.contains("mini"); setSnapMini(on);
     try { localStorage.setItem("bills-chores-v1-snapmini", on ? "1" : "0"); } catch {}
   });
@@ -2508,6 +2721,7 @@ Reply with only JSON in this shape:
     const t = state.tasks.find((x) => x.id === id); if (!t) return;
     // make sure the task is visible: right filter, list expanded, board open
     if (!ST().includes(t)) { state.scope = "all"; try { localStorage.setItem("bills-chores-v1-scope", "all"); } catch {} syncScopeButtons(); }
+    if (!matches(t)) { state.find = ""; $("#find").value = ""; }
     if (!passes(t)) { state.filter = "all"; document.querySelectorAll(".chip[data-f]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.f === "all"))); }
     if (state.closed.has(t.list)) { state.closed.delete(t.list); saveClosed(); }
     render();
@@ -2526,7 +2740,7 @@ Reply with only JSON in this shape:
 
   // ---------- cards / table layout ----------
   const syncView = () => document.querySelectorAll(".view-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
-  state.view = "table"; // always open in the compact table view
+  state.view = phone.matches ? "cards" : "table"; // phones open in single-column cards, wider screens in the compact table
   syncView();
   document.querySelectorAll(".view-switch button").forEach((b) => b.addEventListener("click", () => {
     state.view = b.dataset.view; syncView();
@@ -2596,11 +2810,11 @@ Reply with only JSON in this shape:
     const insP = location.hash === "#insights";
     document.body.classList.toggle("on-insights", insP);
     $("#page-planner").hidden = insP; $("#page-insights").hidden = !insP;
-    document.querySelectorAll(".app-nav button").forEach((b) => b.setAttribute("aria-current", String((b.dataset.page === "insights") === insP ? "page" : false)));
+    document.querySelectorAll(".app-nav button[data-page]").forEach((b) => b.setAttribute("aria-current", String((b.dataset.page === "insights") === insP ? "page" : false)));
     if (insP) { closeDetail(); renderInsights(); }
     scrollTo({ top: 0 });
   }
-  document.querySelectorAll(".app-nav button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".app-nav button[data-page]").forEach((b) => b.addEventListener("click", () => {
     const want = b.dataset.page === "insights" ? "#insights" : "#planner";
     if (location.hash !== want) location.hash = want; else showPage();
   }));
