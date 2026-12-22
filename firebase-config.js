@@ -1,5 +1,4 @@
-// Paste your Firebase web-app config here (Firebase console → Project settings → Your apps → Web app → Config).
-// These values are NOT secret. Your data is protected by sign-in plus the Firestore rules in firestore.rules.
+// Firebase web-app config. These values are NOT secret. Your data is protected by sign-in plus the Firestore rules in firestore.rules.
 window.CLARITY_FIREBASE = {
   apiKey: "AIzaSyAY2uLieutCYBhl4FlC3-T039vtgYg1aXg",
   authDomain: "clarity-a59d2.firebaseapp.com",
